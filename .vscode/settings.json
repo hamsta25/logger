@@ -1,0 +1,16 @@
+{
+  "task.allowAutomaticTaskRunning": true,
+  "editor.fontFamily": "'Consolas', 'Courier New', monospace",
+  "editor.fontSize": 13,
+  "workbench.colorTheme": "Default Dark+",
+  "python.defaultInterpreterPath": "python",
+  "python.analysis.extraPaths": ["${workspaceFolder}/src"],
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.pyc": true,
+    ".logger_ready": true
+  },
+  "[python]": {
+    "editor.formatOnSave": true
+  }
+}
