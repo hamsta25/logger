@@ -133,7 +133,7 @@ pytest tests/ -v
 @author [Hamsta-25]
 TDPs
 {
-    time_ex  13:22:45
-    date_ex  20/03/2026
-    place_ex HomeToRoom
+    15:04:45
+    20/03/2026
+    HomeToRoom
 }
