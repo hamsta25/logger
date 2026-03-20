@@ -1,0 +1,81 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Hamsta Logger: Auto-Launch GUI",
+      "detail": "Starts the Hamsta Logger GUI when this workspace is opened.",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-ExecutionPolicy", "Bypass",
+        "-File", "${workspaceFolder}/scripts/launch.ps1"
+      ],
+      "windows": {
+        "command": "powershell.exe",
+        "args": [
+          "-ExecutionPolicy", "Bypass",
+          "-File", "${workspaceFolder}/scripts/launch.ps1"
+        ]
+      },
+      "osx": {
+        "command": "python3",
+        "args": ["${workspaceFolder}/src/logger/gui.py"]
+      },
+      "linux": {
+        "command": "python3",
+        "args": ["${workspaceFolder}/src/logger/gui.py"]
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "close": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Hamsta Logger: Install Dependencies",
+      "detail": "Installs Python requirements (run once after cloning).",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-ExecutionPolicy", "Bypass",
+        "-File", "${workspaceFolder}/scripts/install.ps1"
+      ],
+      "windows": {
+        "command": "powershell.exe",
+        "args": ["-ExecutionPolicy", "Bypass", "-File",
+                 "${workspaceFolder}/scripts/install.ps1"]
+      },
+      "osx": {
+        "command": "pip3",
+        "args": ["install", "-r", "${workspaceFolder}/requirements.txt"]
+      },
+      "linux": {
+        "command": "pip3",
+        "args": ["install", "-r", "${workspaceFolder}/requirements.txt"]
+      },
+      "presentation": { "reveal": "always" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Hamsta Logger: Launch GUI (manual)",
+      "type": "shell",
+      "command": "python",
+      "args": ["${workspaceFolder}/src/logger/gui.py"],
+      "presentation": { "reveal": "silent" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Hamsta Logger: Run Tests",
+      "type": "shell",
+      "command": "python",
+      "args": ["-m", "pytest", "tests/", "-v"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always" },
+      "problemMatcher": []
+    }
+  ]
+}

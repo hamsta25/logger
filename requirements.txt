@@ -1,0 +1,9 @@
+# Hamsta Logger — Python requirements
+# All core functionality uses the Python standard library (tkinter, json, pathlib, etc.)
+# No mandatory third-party dependencies.
+#
+# Optional — install for richer features:
+#   pip install cryptography   (AES-256 encrypted data-at-rest)
+#
+# Dev / testing:
+pytest>=7.0
