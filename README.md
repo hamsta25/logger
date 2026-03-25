@@ -24,8 +24,15 @@ code .
 
 **Or run manually:**
 ```bash
-python src/logger/gui.py          # GUI
-python src/logger/cli.py --help   # CLI
+# After running install.ps1 (entry points active):
+hamsta-logger-gui             # GUI
+hamsta-logger --help          # CLI
+
+# Without install — from the repo root:
+python src/logger/gui.py      # GUI  (script guard handles the import context)
+
+# Explicit module invocation (also works after cd src):
+# cd src && python -m logger.gui
 ```
 
 ---

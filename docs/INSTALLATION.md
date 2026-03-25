@@ -29,9 +29,15 @@ After that the Logger GUI starts silently every time you open this workspace.
 ### Manual launch (no VS Code)
 
 ```powershell
+# after running install.ps1 --- entry points active everywhere:
+hamsta-logger-gui
+
+# without install, from the repo root:
 python src\logger\gui.py
-# or
-pythonw src\logger\gui.py   # no console window
+
+# or using the module system:
+cd src
+python -m logger.gui
 ```
 
 ---

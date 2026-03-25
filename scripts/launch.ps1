@@ -112,19 +112,14 @@ if ($CLI) {
     & $python $CLIMain @CLIArgs
 } else {
     Write-Host "  [INFO]  Launching GUI..." -ForegroundColor Cyan
-    # pythonw.exe suppresses the console window cleanly; python.exe is used as
-    # fallback but -WindowStyle is intentionally NOT Hidden — hiding the process
-    # window state causes Tkinter (which inherits SW_HIDE from STARTUPINFO) to
-    # create its root window in a hidden state that is never restored.
+    # Invoke via the module system (-m logger.gui) with WorkingDirectory=src so
+    # Python resolves the 'logger' package correctly regardless of whether the
+    # package is installed. This avoids the ImportError that occurs when running
+    # gui.py as a direct script (relative imports fail without package context).
+    $src = Join-Path $Root "src"
     $pywCmd = Get-Command pythonw -ErrorAction SilentlyContinue
     $pyw = if ($pywCmd) { $pywCmd.Source } else { $null }
     $exe = if ($pyw) { $pyw } else { $python }
-    # pythonw has no console so no extra flags needed;
-    # python.exe fallback: SW_HIDE only hides the console wrapper, Tk creates its own HWND
-    if ($pyw) {
-        Start-Process -FilePath $exe -ArgumentList "`"$GuiMain`""
-    } else {
-        Start-Process -FilePath $exe -ArgumentList "`"$GuiMain`"" -WindowStyle Minimized
-    }
+    Start-Process -FilePath $exe -ArgumentList @("-m", "logger.gui") -WorkingDirectory $src
     Write-Host "  [DONE]  Hamsta Logger is running." -ForegroundColor Green
 }

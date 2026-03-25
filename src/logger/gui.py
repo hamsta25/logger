@@ -15,6 +15,29 @@ TDPs
 from __future__ import annotations
 
 import sys
+
+# ── Script-invocation guard ────────────────────────────────────────────────
+# When invoked as `python src/logger/gui.py` (or via an absolute-path
+# Start-Process call), Python sets __package__=None which breaks all the
+# package-relative imports below. We detect this, splice the src/ directory
+# onto sys.path, and re-import the module correctly. This makes ALL of the
+# following invocation styles work identically:
+#   python src/logger/gui.py          <- direct script
+#   python -m logger.gui              <- module invocation from src/
+#   Start-Process python gui.py       <- PS launcher
+#   hamsta-logger-gui                 <- installed entry point
+if __name__ == "__main__" and __package__ in (None, ""):
+    from pathlib import Path as _P
+    _src = str(_P(__file__).resolve().parent.parent)
+    if _src not in sys.path:
+        sys.path.insert(0, _src)
+    from logger.gui import launch as _launch
+    _launch()
+    raise SystemExit(0)
+# ──────────────────────────────────────────────────────────────────────────
+
+import functools
+import traceback
 import tkinter as tk
 import tkinter.font as tkfont
 import tkinter.messagebox as messagebox
@@ -75,6 +98,24 @@ CATEGORY_COL = {
 }
 
 PAD = 8
+
+
+# ── Action-guard decorator ───────────────────────────────────────────────────
+
+def _guarded(method):
+    """Catch unhandled exceptions in GUI actions, show a messagebox, log to stderr."""
+    @functools.wraps(method)
+    def _wrapper(self: "HamstaLoggerApp", *args, **kwargs):
+        try:
+            return method(self, *args, **kwargs)
+        except Exception as exc:
+            messagebox.showerror(
+                "Hamsta Logger - Error",
+                f"{type(exc).__name__}: {exc}\n\nSee terminal for full traceback.",
+                parent=self._root,
+            )
+            traceback.print_exc()
+    return _wrapper
 
 
 # ── Reusable widget helpers ──────────────────────────────────────────────────
@@ -857,6 +898,7 @@ class HamstaLoggerApp:
 
     # ── Project sidebar logic ──────────────────────────────────────────────
 
+    @_guarded
     def _load_projects(self):
         projects = self._core.list_projects()
         self._project_lb.delete(0, "end")
@@ -887,12 +929,14 @@ class HamstaLoggerApp:
         self._refresh_log()
         self._refresh_risks()
 
+    @_guarded
     def _refresh(self):
         self._load_projects()
         self._set_status("Refreshed")
 
     # ── Project actions ───────────────────────────────────────────────────
 
+    @_guarded
     def _new_project(self):
         dlg = NewProjectDialog(self._root)
         self._root.wait_window(dlg)
@@ -912,6 +956,7 @@ class HamstaLoggerApp:
                     self._set_active_project(proj)
                     break
 
+    @_guarded
     def _export_current(self):
         if not self._project:
             messagebox.showinfo("Export", "No project selected.")
@@ -930,6 +975,7 @@ class HamstaLoggerApp:
 
     # ── Phase actions ─────────────────────────────────────────────────────
 
+    @_guarded
     def _add_phase(self):
         if not self._project:
             return
@@ -946,6 +992,7 @@ class HamstaLoggerApp:
             self._refresh_all()
             self._set_status(f"Phase added: {dlg.result['name']}", SUCCESS)
 
+    @_guarded
     def _edit_phase(self):
         if not self._project:
             return
@@ -965,6 +1012,7 @@ class HamstaLoggerApp:
             self._refresh_all()
             self._set_status(f"Phase updated: {phase.name}", SUCCESS)
 
+    @_guarded
     def _delete_phase(self):
         if not self._project:
             return
@@ -984,6 +1032,7 @@ class HamstaLoggerApp:
 
     # ── Task actions ──────────────────────────────────────────────────────
 
+    @_guarded
     def _add_task(self):
         if not self._project:
             return
@@ -999,6 +1048,7 @@ class HamstaLoggerApp:
             self._refresh_phases()
             self._set_status(f"Task added: {title.strip()}", SUCCESS)
 
+    @_guarded
     def _toggle_task(self):
         if not self._project:
             return
@@ -1045,6 +1095,7 @@ class HamstaLoggerApp:
 
     # ── Log actions ───────────────────────────────────────────────────────
 
+    @_guarded
     def _add_log(self):
         if not self._project:
             messagebox.showinfo("Log", "Select or create a project first.")
@@ -1066,6 +1117,7 @@ class HamstaLoggerApp:
             self._refresh_dashboard()
             self._set_status(f"Entry logged: {dlg.result['title']}", SUCCESS)
 
+    @_guarded
     def _delete_log(self):
         if not self._project:
             return
@@ -1090,6 +1142,7 @@ class HamstaLoggerApp:
 
     # ── Risk actions ──────────────────────────────────────────────────────
 
+    @_guarded
     def _add_risk(self):
         if not self._project:
             return
@@ -1107,6 +1160,7 @@ class HamstaLoggerApp:
             self._refresh_dashboard()
             self._set_status(f"Risk added: [{dlg.result['level']}]", WARNING)
 
+    @_guarded
     def _delete_risk(self):
         if not self._project:
             return

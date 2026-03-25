@@ -50,6 +50,14 @@ if ($LASTEXITCODE -ne 0) {
     Write-Host "  [ERROR] pip install failed." -ForegroundColor Red
     exit 1
 }
+# Install package in editable mode so entry-points and `python -m logger.gui`
+# work from any working directory without setting PYTHONPATH.
+& $python -m pip install -e . --quiet
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "  [WARN]  Editable install failed - run from repo root or set PYTHONPATH manually." -ForegroundColor Yellow
+} else {
+    Write-Host "  [OK]    Package installed (hamsta-logger entry points active)." -ForegroundColor Green
+}
 Write-Host "  [OK]    Dependencies installed." -ForegroundColor Green
 New-Item -Path (Join-Path $Root ".logger_ready") -ItemType File -Force | Out-Null
 
@@ -71,8 +79,8 @@ $exePath = if ($pyw) { $pyw } else { $python }
 $wsh = New-Object -ComObject WScript.Shell
 $sc  = $wsh.CreateShortcut($lnkPath)
 $sc.TargetPath       = $exePath
-$sc.Arguments        = "`"$guiPath`""
-$sc.WorkingDirectory = $Root
+$sc.Arguments        = "-m logger.gui"
+$sc.WorkingDirectory = (Join-Path $Root "src")
 $sc.IconLocation     = "shell32.dll,21"
 $sc.Description      = "Hamsta Logger - Project Status Tracker"
 $sc.Save()

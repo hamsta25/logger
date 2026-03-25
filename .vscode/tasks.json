@@ -19,11 +19,13 @@
       },
       "osx": {
         "command": "python3",
-        "args": ["${workspaceFolder}/src/logger/gui.py"]
+        "args": ["-m", "logger.gui"],
+        "options": { "cwd": "${workspaceFolder}/src" }
       },
       "linux": {
         "command": "python3",
-        "args": ["${workspaceFolder}/src/logger/gui.py"]
+        "args": ["-m", "logger.gui"],
+        "options": { "cwd": "${workspaceFolder}/src" }
       },
       "runOptions": {
         "runOn": "folderOpen"
@@ -64,7 +66,8 @@
       "label": "Hamsta Logger: Launch GUI (manual)",
       "type": "shell",
       "command": "python",
-      "args": ["${workspaceFolder}/src/logger/gui.py"],
+      "args": ["-m", "logger.gui"],
+      "options": { "cwd": "${workspaceFolder}/src" },
       "presentation": { "reveal": "silent" },
       "problemMatcher": []
     },

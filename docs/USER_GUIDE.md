@@ -4,9 +4,10 @@
 
 | Method | Command / Action |
 |--------|------------------|
-| VS Code auto-launch | Open the workspace folder in VS Code — GUI starts automatically |
-| Manual (with console) | `python src\logger\gui.py` |
-| Manual (no console) | `pythonw src\logger\gui.py` |
+| VS Code auto-launch | Open the workspace folder in VS Code - GUI starts automatically |
+| Entry point (after install) | `hamsta-logger-gui` |
+| Direct script (repo root) | `python src\logger\gui.py` |
+| Module invocation | `cd src` then `python -m logger.gui` |
 | PowerShell launcher | `powershell -ExecutionPolicy Bypass -File scripts\launch.ps1` |
 | Desktop shortcut | Run `scripts\install.ps1` once to create it |
 
