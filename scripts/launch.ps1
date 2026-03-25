@@ -42,12 +42,12 @@ $FlagFile = Join-Path $Root ".logger_ready"
 function Write-Banner {
     $lines = @(
         "",
-        "  ╔══════════════════════════════════════════╗",
-        "  ║        HAMSTA LOGGER  v1.0.0             ║",
-        "  ║   Real-time Project Status Tracker       ║",
-        "  ║                                          ║",
-        "  ║   @author [Hamsta-25]                    ║",
-        "  ╚══════════════════════════════════════════╝",
+        "  +------------------------------------------+",
+        "  |        HAMSTA LOGGER  v1.0.0             |",
+        "  |   Real-time Project Status Tracker       |",
+        "  |                                          |",
+        "  |   @author [Hamsta-25]                    |",
+        "  +------------------------------------------+",
         ""
     )
     foreach ($line in $lines) { Write-Host $line -ForegroundColor Cyan }
@@ -106,7 +106,8 @@ if ($CLI) {
 } else {
     Write-Host "  [INFO]  Launching GUI..." -ForegroundColor Cyan
     # Use Start-Process so VS Code terminal is not blocked
-    $pyw = (Get-Command pythonw -ErrorAction SilentlyContinue)?.Source
+    $pywCmd = Get-Command pythonw -ErrorAction SilentlyContinue
+    $pyw = if ($pywCmd) { $pywCmd.Source } else { $null }
     $exe = if ($pyw) { $pyw } else { $python }
     Start-Process -FilePath $exe -ArgumentList "`"$GuiMain`"" -WindowStyle Hidden
     Write-Host "  [DONE]  Hamsta Logger is running." -ForegroundColor Green
