@@ -1149,7 +1149,16 @@ class HamstaLoggerApp:
 
 def launch():
     root = tk.Tk()
-    app = HamstaLoggerApp(root)
+    # Withdraw during setup to suppress the blank-window flash.
+    # Explicit deiconify() afterwards overrides any SW_HIDE state that Windows
+    # may have injected via STARTUPINFO when the process was launched with
+    # Start-Process -WindowStyle Hidden/Minimized (PS launcher compatibility).
+    root.withdraw()
+    app = HamstaLoggerApp(root)  # noqa: F841  (kept alive via mainloop)
+    root.update_idletasks()
+    root.deiconify()
+    root.lift()
+    root.focus_force()
     root.mainloop()
 
 

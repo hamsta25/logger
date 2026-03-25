@@ -1,5 +1,19 @@
 # User Guide
 
+## Launching the App
+
+| Method | Command / Action |
+|--------|------------------|
+| VS Code auto-launch | Open the workspace folder in VS Code — GUI starts automatically |
+| Manual (with console) | `python src\logger\gui.py` |
+| Manual (no console) | `pythonw src\logger\gui.py` |
+| PowerShell launcher | `powershell -ExecutionPolicy Bypass -File scripts\launch.ps1` |
+| Desktop shortcut | Run `scripts\install.ps1` once to create it |
+
+> **Window not visible?** If you opened the app via the auto-launch task and can’t find the window: check the Windows taskbar, press **Win+Tab**, or run `python src\logger\gui.py` directly from a terminal to confirm it’s starting correctly.
+
+---
+
 ## First Run
 
 On first launch the app opens with an empty project list.

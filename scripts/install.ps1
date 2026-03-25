@@ -22,9 +22,9 @@ $Root    = Split-Path -Parent $PSScriptRoot
 $ReqFile = Join-Path $Root "requirements.txt"
 
 Write-Host ""
-Write-Host "  ╔══════════════════════════════════════════╗" -ForegroundColor Cyan
-Write-Host "  ║   HAMSTA LOGGER — Windows Installer      ║" -ForegroundColor Cyan
-Write-Host "  ╚══════════════════════════════════════════╝" -ForegroundColor Cyan
+Write-Host "  +------------------------------------------+" -ForegroundColor Cyan
+Write-Host "  |   HAMSTA LOGGER -- Windows Installer      |" -ForegroundColor Cyan
+Write-Host "  +------------------------------------------+" -ForegroundColor Cyan
 Write-Host ""
 
 # ── 1. Python ────────────────────────────────────────────────────────────────
@@ -64,8 +64,9 @@ Write-Host "  [OK]    Data directory: $dataDir" -ForegroundColor Green
 $desktop  = [Environment]::GetFolderPath("Desktop")
 $lnkPath  = Join-Path $desktop "Hamsta Logger.lnk"
 $guiPath  = Join-Path $Root "src\logger\gui.py"
-$pyw      = (Get-Command pythonw -ErrorAction SilentlyContinue)?.Source
-$exePath  = if ($pyw) { $pyw } else { $python }
+$pywCmd  = Get-Command pythonw -ErrorAction SilentlyContinue
+$pyw     = if ($pywCmd) { $pywCmd.Source } else { $null }
+$exePath = if ($pyw) { $pyw } else { $python }
 
 $wsh = New-Object -ComObject WScript.Shell
 $sc  = $wsh.CreateShortcut($lnkPath)
@@ -73,19 +74,19 @@ $sc.TargetPath       = $exePath
 $sc.Arguments        = "`"$guiPath`""
 $sc.WorkingDirectory = $Root
 $sc.IconLocation     = "shell32.dll,21"
-$sc.Description      = "Hamsta Logger — Project Status Tracker"
+$sc.Description      = "Hamsta Logger - Project Status Tracker"
 $sc.Save()
 Write-Host "  [OK]    Shortcut: $lnkPath" -ForegroundColor Green
 
 # ── 5. Done ───────────────────────────────────────────────────────────────────
 
 Write-Host ""
-Write-Host "  ══════════════════════════════════════════" -ForegroundColor Cyan
+Write-Host "  ==========================================" -ForegroundColor Cyan
 Write-Host "  Installation complete." -ForegroundColor Green
 Write-Host "  Launch options:" -ForegroundColor White
-Write-Host "    • Double-click 'Hamsta Logger' on the Desktop" -ForegroundColor White
-Write-Host "    • Open this repo in VS Code (auto-launch task)" -ForegroundColor White
-Write-Host "    • Run: scripts\launch.ps1" -ForegroundColor White
-Write-Host "    • Run: python src/logger/gui.py" -ForegroundColor White
-Write-Host "  ══════════════════════════════════════════" -ForegroundColor Cyan
+Write-Host "    - Double-click 'Hamsta Logger' on the Desktop" -ForegroundColor White
+Write-Host "    - Open this repo in VS Code (auto-launch task)" -ForegroundColor White
+Write-Host "    - Run: scripts\launch.ps1" -ForegroundColor White
+Write-Host "    - Run: python src/logger/gui.py" -ForegroundColor White
+Write-Host "  ==========================================" -ForegroundColor Cyan
 Write-Host ""

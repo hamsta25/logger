@@ -31,6 +31,13 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
+# ── PowerShell version guard ────────────────────────────────────────────────
+if ($PSVersionTable.PSVersion.Major -lt 5) {
+    Write-Host "  [FATAL] PowerShell 5.0 or higher is required." -ForegroundColor Red
+    Write-Host "          Current: $($PSVersionTable.PSVersion)" -ForegroundColor Yellow
+    exit 1
+}
+
 $Root     = Split-Path -Parent $PSScriptRoot
 $ReqFile  = Join-Path $Root "requirements.txt"
 $GuiMain  = Join-Path $Root "src\logger\gui.py"
@@ -105,10 +112,19 @@ if ($CLI) {
     & $python $CLIMain @CLIArgs
 } else {
     Write-Host "  [INFO]  Launching GUI..." -ForegroundColor Cyan
-    # Use Start-Process so VS Code terminal is not blocked
+    # pythonw.exe suppresses the console window cleanly; python.exe is used as
+    # fallback but -WindowStyle is intentionally NOT Hidden — hiding the process
+    # window state causes Tkinter (which inherits SW_HIDE from STARTUPINFO) to
+    # create its root window in a hidden state that is never restored.
     $pywCmd = Get-Command pythonw -ErrorAction SilentlyContinue
     $pyw = if ($pywCmd) { $pywCmd.Source } else { $null }
     $exe = if ($pyw) { $pyw } else { $python }
-    Start-Process -FilePath $exe -ArgumentList "`"$GuiMain`"" -WindowStyle Hidden
+    # pythonw has no console so no extra flags needed;
+    # python.exe fallback: SW_HIDE only hides the console wrapper, Tk creates its own HWND
+    if ($pyw) {
+        Start-Process -FilePath $exe -ArgumentList "`"$GuiMain`""
+    } else {
+        Start-Process -FilePath $exe -ArgumentList "`"$GuiMain`"" -WindowStyle Minimized
+    }
     Write-Host "  [DONE]  Hamsta Logger is running." -ForegroundColor Green
 }

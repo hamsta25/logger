@@ -63,6 +63,11 @@ For VS Code auto-launch on macOS/Linux, the `osx`/`linux` entries in
 | tkinter missing (Linux) | `sudo apt install python3-tk` |
 | VS Code doesn't auto-launch | Open Command Palette → *Tasks: Manage Automatic Tasks* → Allow |
 | Permission denied (PS1) | Run PowerShell as Administrator once, or use `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser` |
+| PS1 parser error (unexpected token / missing `}`) | File was saved with wrong encoding. Re-save `launch.ps1` / `install.ps1` as **UTF-8 without BOM** in VS Code (bottom-right encoding selector). The scripts must be plain ASCII-safe. |
+| GUI launched but **window is not visible** | The process was started with a hidden-window flag (e.g. via older `launch.ps1`). Run the installer again (`scripts\install.ps1`) to pick up the fixed launcher, then re-open VS Code. You can also launch manually: `python src\logger\gui.py` |
+| GUI window appears then immediately disappears | Python exception at startup — launch from a terminal to see the traceback: `python src\logger\gui.py` |
+| `pythonw` not found warning | Normal — `pythonw.exe` is optional. The launcher falls back to `python.exe` automatically. |
+| PowerShell version error | Requires PowerShell 5.0+. Check with `$PSVersionTable.PSVersion`. Update via Windows Update or install PowerShell 7. |
 
 ---
 
